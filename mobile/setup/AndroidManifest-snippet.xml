@@ -1,0 +1,8 @@
+<!-- بعد تنفيذ flutter create، أضيفي هذه الأسطر إلى android/app/src/main/AndroidManifest.xml -->
+
+<!-- داخل <manifest> وقبل <application> -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.CAMERA" />
+
+<!-- خاصية تضاف إلى وسم <application> للسماح بـ http أثناء التطوير -->
+android:usesCleartextTraffic="true"
