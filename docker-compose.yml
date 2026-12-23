@@ -1,0 +1,52 @@
+# تشغيل منظومة إقامة كاملة:  docker compose up --build
+# الموقع ولوحة التحكم: http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: iqama
+      POSTGRES_USER: iqama
+      POSTGRES_PASSWORD: iqama
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iqama"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env.example
+    environment:
+      RUN_MIGRATIONS: "1"
+      SEED_DEMO: "1"
+      DEBUG: "1"   # يسمح بمحاكاة الدفع للعرض؛ اجعليها 0 مع بوابة دفع حقيقية
+      ALLOWED_HOSTS: "*"
+    volumes: [media:/app/media]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    ports: ["8000:8000"]
+
+  worker:
+    build: ./backend
+    env_file: ./backend/.env.example
+    command: celery -A config worker -l info
+    depends_on: [backend]
+
+  beat:
+    build: ./backend
+    env_file: ./backend/.env.example
+    command: celery -A config beat -l info
+    depends_on: [backend]
+
+  web:
+    build: ./web
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  media:
