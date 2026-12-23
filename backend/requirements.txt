@@ -1,0 +1,9 @@
+# النسخة الخفيفة: تكفي للتشغيل على الحاسوب مع SQLite
+Django==5.1.4
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.4.0
+django-filter==24.3
+Pillow==11.0.0
+reportlab==4.2.5
+whitenoise==6.8.2

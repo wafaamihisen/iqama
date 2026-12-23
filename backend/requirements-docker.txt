@@ -1,0 +1,6 @@
+# النسخة الكاملة: PostgreSQL و Celery و Gunicorn
+-r requirements.txt
+psycopg2-binary==2.9.10
+celery==5.4.0
+redis==5.2.0
+gunicorn==23.0.0
